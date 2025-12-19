@@ -1,0 +1,63 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<title>Ujian</title>
+<script>
+
+let dataPembeli = [];
+
+let pembeli = prompt("Masukkan nama pembeli");
+let no_urut = prompt("Pembeli_ke");
+let buku = parseInt(prompt("Masukkan jumlah buku"));
+let harga = 5000;
+let totalSebelumDiskon = buku * harga;
+let diskonkecil = 0.05;
+let diskonbesar = 0.15; 
+let diskondiatasduaratus = 0.17;
+
+if (buku <= 100) {
+  diskon = 0; 
+} 
+else if (buku => 101 && buku <= 250) {
+  diskon = totalSebelumDiskon * diskonbesar;
+}
+else if (buku > 250) {
+  diskon = totalSebelumDiskon * diskondiatasduaratus;
+}
+
+let totalpendapatan = totalSebelumDiskon - diskon;
+
+dataPembeli.push( {
+	nama: pembeli,
+	kategori: pembeli_ke,
+	jumlahBuku: buku,
+	hargaPerBuku: harga,
+	totalSebelumDiskon: totalSebelumDiskon,
+	diskon: diskon,
+	totalSetelahDiskon: totalpendapatan
+}
+);
+
+{
+console.log(`Pembeli: ${pembeli}`);
+console.log(`no_urut: ${pembeli_ke}`);
+console.log(`Jumlah Buku: ${buku}`);
+console.log(`Harga per Buku: ${harga}`);
+console.log(`Total Sebelum Diskon: ${totalSebelumDiskon}`);
+console.log(`Diskon: ${diskon}`);
+console.log(`Total Setelah Diskon: ${totalpendapatan}`);
+console.log(totalpendapatan.toLocaleString("id-ID"));
+}
+
+{
+console.log('\n=== rekap ===');
+console.log(`pembeli ${pembeli} `);
+console.log(`totalpendapatan: ${totalpendapatan} no_urut ${pembeli_ke}`);
+
+
+}
+</script>
+</head>
+<body>
+</body>
+</html>
